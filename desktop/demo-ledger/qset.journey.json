@@ -1,0 +1,50 @@
+{
+  "entry": "index.html",
+  "required": [
+    "h1",
+    "#apply",
+    "#csv",
+    "#total"
+  ],
+  "maxLoadMs": 1300,
+  "maxActionMs": 850,
+  "limits": {
+    "duplicateRows": 0
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "target": "#csv",
+      "value": "id,name,amount\nA01,设计费,3800\nA02,样品费,125.6\nA01,设计费,3800"
+    },
+    {
+      "action": "click",
+      "target": "#apply"
+    },
+    {
+      "action": "expect",
+      "target": "#count",
+      "value": "2 笔"
+    },
+    {
+      "action": "expect",
+      "target": "#total",
+      "value": "3925.60"
+    },
+    {
+      "action": "press",
+      "target": "#apply",
+      "value": "Enter"
+    },
+    {
+      "action": "expect",
+      "target": "#status",
+      "value": "新增 0 笔，跳过重复 3 笔，格式错误 0 笔"
+    },
+    {
+      "action": "expect",
+      "target": "#count",
+      "value": "2 笔"
+    }
+  ]
+}

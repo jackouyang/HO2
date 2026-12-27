@@ -1,0 +1,15 @@
+{
+  "model": "Qwen4-35B-A3B-GSQ-RCO-Q3_K",
+  "runtime": "Seppia fb46c7c",
+  "binaryHash": "c53ffd498a86a9ed182e9f02510368293f8cf314adf1d87a8501288127aa28aa",
+  "shards": [
+    {
+      "file": "Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf",
+      "bytes": 16614736160
+    },
+    {
+      "file": "Qwen4-35B-A3B-GSQ-RCO-Q3_K-00002-of-00002.gguf",
+      "bytes": 40960917696
+    }
+  ]
+}

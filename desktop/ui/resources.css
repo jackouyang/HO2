@@ -1,0 +1,12 @@
+.vaultPanel {display:grid;gap:12px;overflow-wrap:anywhere;font-size:13px;line-height:1.65}
+.vaultPanel p,.vaultPanel label.checkChoice {margin:0}
+.vaultPanel small {display:block;color:#526d80;line-height:1.6;font-size:12px}
+.vaultHeading,.vaultRow {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.vaultHeading strong {font-size:16px}
+.vaultHeading span {color:#556d7b;white-space:nowrap}
+.vaultRow {padding-bottom:12px;border-bottom:1px solid #e0e9ee}
+.vaultRow>span {background:#e3f5f0;color:#086656;padding:3px 9px;border-radius:7px;white-space:nowrap;font-size:12px}
+.vaultReceipt {padding:12px 14px;background:#eff8f6;border-radius:10px;color:#15564e}
+.vaultWarning {background:#fff6e9;padding:10px 12px;border-radius:8px;color:#904709}
+.vaultPanel summary {cursor:pointer;font-weight:600;color:#096a60}
+.vaultPanel details {margin:0}

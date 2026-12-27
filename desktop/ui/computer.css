@@ -1,0 +1,50 @@
+#computer{width:100%;justify-content:flex-start;gap:10px;margin:4px 0 0;height:36px;color:#e6f5fa}
+#computer:hover{background:#1d404e}
+#computerStep{max-height:56vh;overflow:auto;padding:16px 18px 10px;border-bottom:1px solid #d6e5e8;overflow-wrap:anywhere}
+#compose:has(#computerStep:not([hidden])) #question{display:none}
+.cuHeader{display:flex;align-items:center;gap:10px;color:#006c5b;margin:0 0 14px}
+.cuHeader strong{white-space:nowrap;font-size:15px}
+.cuHeader span,#computerStep small{font-size:12px;color:#617889;margin-left:auto}
+.cuWindows{max-height:190px;overflow:auto;margin:10px 0 6px;display:grid;gap:4px}
+.cuWindows .cuRow{display:grid;width:100%;grid-template-columns:20px minmax(0,1fr) minmax(0,26%);align-items:center;text-align:left;gap:9px;min-height:41px;border:1px solid transparent;padding:7px 10px;background:#f5f8fa}
+.cuWindows .cuRow:hover{background:#edf4f7}
+.cuWindows .cuRow[aria-pressed=true]{background:#e2f7f0;border-color:#2c9981;color:#065f50}
+.cuRow small{text-align:right;color:#516b7c}
+.cuCommand{display:flex;align-items:baseline;gap:12px;font-size:15px}
+.cuCommand b{white-space:nowrap}
+#computerStep pre{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;background:#eff5f7;padding:10px;border-radius:7px}
+#computerStep details{margin-top:12px}
+#computerStep img{max-width:100%;max-height:min(25vh,250px);display:block}
+.cuPreview{width:fit-content;max-width:100%;margin:10px auto;position:relative}
+.cuTarget{position:absolute;width:22px;height:22px;background:#ff663835;border-radius:50%;border:3px solid #f55029;box-shadow:0 0 0 2px white;transform:translate(-50%,-50%);pointer-events:none}
+#computerStep .actions{display:flex;gap:9px;align-items:center;justify-content:flex-end;margin-top:10px;position:sticky;bottom:-10px;padding:8px 0 10px;margin-bottom:-10px;background:white;border-top:1px solid #e5edf0}
+#computerStep small{margin:0 auto 0 0}
+#computerStep button{padding:8px 12px}
+.ggufOptions{display:grid;max-height:35vh;overflow:auto}
+.ggufItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 2px;border-bottom:1px solid #e2eaef}
+.ggufItem small,.ggufItem strong{display:block}
+.ggufItem small{margin-top:5px;color:#566e80}
+#transferBar{display:block;width:100%;accent-color:#007968;margin:16px 0 4px}
+
+.cuGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cuGrid>div{min-width:0}
+.cuGrid>div+div{border-left:1px solid #e1e9ee;padding-left:24px}
+.cuGrid .cuHeader{margin-bottom:10px}
+.cuGrid .cuWindows{max-height:245px;margin:8px 0}
+.cuGrid:has(.cuPick) .cuWindows{max-height:150px}
+.cuGrid textarea{resize:vertical;min-height:80px}
+.cuPick{display:grid;grid-template-columns:minmax(0,1fr) 92px 28px;align-items:center;gap:6px;background:#e6f8f2;border:1px solid #a3ddcd;color:#075948;padding:6px 5px 6px 12px;border-radius:10px;margin-top:7px}
+.cuPick select{font-size:13px;padding:4px;color:#095648;border-color:#c1e2d9}
+.cuPick button{padding:3px;font-size:18px}
+.cuMode{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:9px 12px;margin:5px 0;border:1px solid #dce6eb;border-radius:10px}
+.cuMode input{margin:3px 0;width:15px;height:15px;accent-color:#007666;flex:none}
+.cuMode small{display:block;color:#53697b;font-size:12px;font-weight:400;line-height:1.5;margin-top:3px}
+.cuMode:has(:checked){background:#f0fbf7;border-color:#289883;color:#006757}
+.cuMode:hover{border-color:#86c7bb}
+.cuBadge{color:#006657;font-size:11px;margin-left:10px;font-weight:500;background:#cff3e7;padding:2px 7px;border-radius:9px}
+.cuNotice{font-size:12px;color:#516879;padding-top:12px;border-top:1px solid #e1e9ee;margin-top:12px}
+#dialogbody .cuGrid .checkChoice{font-size:13px;font-weight:500}
+@media(max-height:750px){.cuMode{padding:6px 10px}.cuGrid textarea{min-height:54px;height:62px}.cuGrid .cuWindows{max-height:175px}}
+
+
+.autoIntro{border:1px solid #d2e7e1;background:linear-gradient(145deg,#eefaf6,#f7fbfc);padding:22px 18px;border-radius:14px;margin-bottom:14px}.autoIntro strong{font-size:19px;color:#143c43}.autoIntro p{line-height:1.7;margin:6px 0 22px}.appExamples{display:grid;gap:9px}.appExamples button{justify-content:flex-start;gap:10px;padding:12px 14px;background:white}.appExamples button:hover{color:var(--green);border-color:#7ab8ac}.hoDocs{font:600 13px Segoe UI;color:#075948;margin-top:10px}.pastDiagnostic{margin:10px}

@@ -1,0 +1,39 @@
+#workspaceMode,.wbLabel,.wbLink{color:var(--green);font-size:12px}
+#workspaceMode{background:#ebf4f3;white-space:nowrap;flex:none;padding:5px 9px;font-weight:600}
+#workspaceMode.on{background:#d4f5eb}
+.wbMode{width:100%;display:grid;grid-template-columns:92px 1fr;text-align:left;justify-items:start;padding:12px 14px;margin:2px 0}
+.wbMode.current{background:#e8f6f0;color:var(--green)}
+.wbMode small,.wbActions small{color:var(--muted);overflow-wrap:anywhere}
+.wbActions,.wbTools,.wbRow,.wbQuery{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wbActions{gap:4px;margin-top:6px}
+.wbActions button{padding:3px 7px;min-height:25px;font-size:12px;color:var(--green)}
+.wbTools{margin-bottom:15px}
+.wbQuery{flex-wrap:nowrap}
+#dialogbody .wbQuery>*{width:auto;flex:none;margin:0}
+#dialogbody .wbQuery input[type=search]{flex:1;min-width:80px}
+#dialogbody .wbQuery input[type=number]{width:100px}
+#dialogbody .wbTitle{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:15px;color:var(--ink);cursor:pointer}
+#dialogbody .wbTitle input{width:17px;height:17px;accent-color:var(--green);margin:4px 0 0;flex:none}
+.wbPaper,.wbSources article,.wbRow{border-top:1px solid var(--border);padding:14px 0;overflow-wrap:anywhere}
+.wbPaper p,.wbSources p{margin:6px 0;color:#415568;font-size:13px}
+.wbPapers{max-height:47vh;overflow:auto;padding-right:10px}
+.wbEmpty{background:#f3f8f9;color:var(--muted);text-align:center;padding:30px;border-radius:12px}
+.wbRow{flex-wrap:nowrap;padding:6px 0}
+.wbRow .wbText{flex:1;min-width:0;justify-content:start}
+.wbRow .wbText .cut{max-width:100%}
+.wbSources{margin:10px 0;background:#f0f6f6;padding:10px 15px;border-radius:12px}
+.wbSources summary{cursor:pointer;color:var(--green);font-size:13px}
+.wbSources article:first-of-type{margin-top:10px}
+#privacy{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.tools{gap:5px}
+#model{flex:0 1 auto;max-width:35%}
+#dialogbody .wbQuery+.fine,#dialogbody .fine{overflow-wrap:anywhere}
+#dialogbody .wbExpert{height:190px}
+@media(max-width:1160px){.tools{flex-wrap:wrap}#model{max-width:29%}.wbQuery{flex-wrap:wrap}}
+@media(max-height:810px){nav>button{min-height:30px;padding-block:4px}.wbPapers{max-height:40vh}}
+.wbModels{margin:14px 0}
+.wbModels .wbRow{justify-content:space-between}
+.wbModels small{display:block;color:var(--muted)}
+.wbModels .wbRow>div{min-width:0;overflow-wrap:anywhere}
+.wbModels .wbRow>button{flex:none}
+.wbModels .wbTools{margin-bottom:8px}

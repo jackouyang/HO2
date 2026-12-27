@@ -1,0 +1,9 @@
+{
+  "id": "results-table",
+  "kind": "research",
+  "name": "实证对比表",
+  "provider": "OpenAlex",
+  "expand": "empirical evaluation",
+  "exclude": "editorial,correction",
+  "format": "用表格列出数据集、方法、对照组、结果及局限。逐行标记来源编号，未报告的数值填未知。"
+}

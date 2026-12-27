@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清单 · 入账工作台</title><link rel="stylesheet" href="ledger.css">
+<header><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect fill="#b1f1ce" width="28" height="28" rx="8"/><path fill="none" stroke="#153b31" stroke-width="2.7" d="M7 14l5 5L22 8M7 8h6"/></svg>清单 <span>LEDGER</span></div><small>本机处理　·　仅本页暂存</small></header>
+<main><div class="title"><h1>批量入账</h1><p>按编号去重，同一份清单可以放心重复导入。</p></div>
+<section><article><div class="bar"><h2>原始数据</h2><button id="sample" class="link">填入示例</button></div>
+<label for="csv">粘贴 CSV，每行依次为编号、名称、金额</label>
+<textarea spellcheck="false" id="csv" placeholder="id,name,amount&#10;A01,设计费,3800"></textarea>
+<div class="bar"><small>不支持带引号的字段</small><button id="apply">导入清单　→</button></div>
+<p role="status" id="status">等待导入</p></article>
+<article><div class="bar"><h2>入账预览</h2><button class="link" id="reset">清空</button></div>
+<div class="money"><small>累计金额（元）</small><strong id="total">0.00</strong><span id="count">0 笔</span></div>
+<table><thead><tr><th>编号</th><th>名称</th><th>金额</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">导入后将在这里显示有效记录</p></article></section>
+</main><script src="ledger.js"></script><script src="screen.js"></script></html>

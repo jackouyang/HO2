@@ -1,0 +1,28 @@
+.researchLab{color:#183444;line-height:1.65;overflow-wrap:anywhere}
+.rdHead{font-size:13px;color:#577385;letter-spacing:.03em;margin-bottom:10px}
+.rdTabs,.rdLine{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rdTabs{border-bottom:1px solid #dce6e9;margin-bottom:16px}
+.rdTabs button{border:0;border-radius:0;padding:8px 14px;background:none;border-bottom:3px solid transparent;white-space:nowrap}
+.rdTabs .selected{color:#007461;border-color:#007461;font-weight:600}
+.rdPanel button{margin:4px 0}
+.rdPanel .primary{background:#007461;color:white}
+.rdGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 15px;margin:10px 0}
+.researchLab label.rdField,.researchLab .rdConsent{display:block;font-size:13px;color:#415969;margin:4px 0}
+.researchLab [hidden]{display:none!important}
+.researchLab .rdPanel :is(textarea,select,input:not([type=checkbox])){display:block;width:100%;margin:6px 0;padding:9px 12px;color:#163344;font:14px/1.55 inherit;border:1px solid #cad8de;border-radius:9px;background:#fff}
+.researchLab input[type=checkbox]{width:17px;margin-right:8px;accent-color:#007461}
+.rdPanel .rdHint,.rdJob small,.rdPanel details small{color:#536b79;font-size:13px;white-space:normal}
+.rdJob{border-bottom:1px solid #dce6e9;padding:10px 0}
+.rdJob b{background:#e2f5ee;color:#007461;border-radius:6px;padding:3px 9px;font-size:12px}
+.rdJob p{margin:6px 0}
+.rdJob .rdLine:last-child{margin-top:7px}
+.rdPanel details{border:1px solid #dce6e9;padding:11px 14px;border-radius:10px;margin:10px 0}
+.rdPanel summary{cursor:pointer;color:#006b5a}
+.rdPanel pre,.rdAnswer:not(:has(p)){white-space:pre-wrap;overflow-wrap:anywhere}
+.rdMessage{color:#ad4c31;font-size:14px}
+.rdAnswer{font-size:15px;line-height:1.8}
+@media(max-height:760px){nav>button{height:32px;font-size:13px}nav>.label{margin-top:7px}}
+body.portable{display:block;height:auto;overflow:auto;background:#f1f6f7}
+.portable .shell{width:min(90%,900px);background:white;margin:4vh auto;border-radius:18px;padding:clamp(14px,3vw,34px);border:1px solid #dce6e9}
+.portable h1{margin:0 0 12px;font-size:24px}
+.portable button{color:#006b5a}

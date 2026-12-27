@@ -1,0 +1,6 @@
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
+const {total} = require('./invoice')
+test('19.99 × 3', () => assert.equal(total('19.99', 3), 5997))
+test('29 cents', () => assert.equal(total('0.29', 1), 29))
+test('whole units', () => assert.equal(total(12, 5), 6000))

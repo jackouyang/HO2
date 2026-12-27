@@ -1,0 +1,36 @@
+#conversationMenu{position:fixed;z-index:1000;inset:0;pointer-events:none}
+#recent button.menuTarget{background:#304958;color:#fff}
+.threadMenu{max-height:calc(100vh - 12px);overflow-y:auto}
+.threadMenu [data-action=pin]{border-top:1px solid #e3eaed;border-radius:0;margin-top:4px}
+.threadMenu{position:fixed;padding:6px;width:188px;border-radius:14px;border:1px solid #dbe4e9;box-shadow:0 5px 22px #09243520,0 2px 5px #0924350a;background:#fff;pointer-events:auto}
+.threadMenu+.threadMenu{width:218px}
+.threadMenu button{display:flex;width:100%;height:39px;gap:11px;justify-content:flex-start;font-size:14px;text-align:left;padding:0 11px;border-radius:8px;color:#20333e}
+.threadMenu button:hover,.threadMenu button[aria-expanded=true]{background:#e9f6f2;color:#006956}
+.threadMenu button:focus-visible{outline:2px solid #55bdac;outline-offset:-2px}
+.threadMenu button i:last-child,.menuExt{margin-left:auto;color:#7c8d96;font-size:12px}
+.threadMenu button i:last-child svg{width:15px}
+#printThread{display:none}
+@page{size:A4;background:white;margin:19mm 19mm 20mm;@bottom-left{content:"Q-set Agent";font:9pt 'Segoe UI';color:#627785}@bottom-right{content:counter(page) "  /  " counter(pages);font:9pt 'Segoe UI';color:#627785}}
+@media print{
+ html,body{display:block!important;margin:0!important;overflow:visible!important;height:auto!important;background:white!important}
+ body>*:not(#printThread),dialog::backdrop{display:none!important}
+ #printThread{display:block;overflow-wrap:anywhere;color:#18303c;print-color-adjust:exact;font:10.5pt/1.65 'Segoe UI','Microsoft YaHei',sans-serif}
+ #printThread header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5pt solid #118574;color:#007461;height:auto;padding:0 0 3mm;font-size:11pt}
+ #printThread header span{font-size:9pt;color:#607784}
+ #printThread header strong{font-size:14pt}
+ #printThread .paperTitle{font-size:21pt;line-height:1.35;margin:6mm 0 3mm;text-align:left}
+ #printThread section{display:block;overflow:visible;max-width:none;height:auto;min-height:0}
+ #printThread section+section{border-top:1px solid #cbdbdf;padding-top:2mm;margin-top:6mm}
+ #printThread h1,#printThread h2,#printThread h3{break-after:avoid;line-height:1.5}
+ #printThread section>h2,#printThread section>h3{font-size:10pt;margin:4mm 0 1.5mm;color:#007461;font-weight:600}
+ #printThread .paperQuestion{white-space:pre-wrap;font-weight:500}
+ #printThread .answer{width:auto;max-width:none;display:block;font:inherit;line-height:1.65;color:inherit;margin:0;padding:0;overflow:visible}
+ #printThread .answer :is(h1,h2,h3){font-size:12pt}
+ #printThread :is(p,pre){orphans:2;widows:2;color:#18303c}
+ #printThread pre,#printThread pre code{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;word-break:break-word;font:9pt/1.6 Consolas,'Microsoft YaHei',monospace}
+ #printThread pre{padding:3mm 4mm;background:#eef4f6;border-radius:2mm}
+ #printThread table{display:table;table-layout:fixed;width:100%;font-size:9pt}
+ #printThread tr{break-inside:avoid}
+ #printThread :is(img,svg){max-width:100%}
+ #printThread button{display:none}
+}

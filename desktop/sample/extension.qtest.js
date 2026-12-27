@@ -1,0 +1,5 @@
+test("普通文件", () => equal(extension("report.pdf"), "pdf"))
+test("无扩展名", () => equal(extension("README"), ""))
+test("多个点", () => equal(extension("build.v2.tar.gz"), "gz"))
+test("统一小写", () => equal(extension("photo.JPG"), "jpg"))
+test("隐藏文件", () => equal(extension(".gitignore"), ""))

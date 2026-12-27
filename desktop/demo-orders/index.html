@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单明细</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:#e8edf2;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 16px;
+  color:#1a2744;
+}
+.card{
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 2px 24px rgba(26,39,68,.07);
+  width:100%;
+  max-width:760px;
+  padding:36px 28px 32px;
+}
+.wordmark{
+  font-size:11px;
+  letter-spacing:.6px;
+  color:#8a9bb5;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+h1{
+  font-size:22px;
+  font-weight:700;
+  color:#1a2744;
+  margin-bottom:4px;
+}
+.date{
+  font-size:13px;
+  color:#6b7d95;
+  margin-bottom:20px;
+}
+.pill{
+  display:inline-block;
+  background:#e6f4f1;
+  color:#1a7a68;
+  font-size:12px;
+  font-weight:600;
+  padding:4px 14px;
+  border-radius:20px;
+  margin-bottom:20px;
+}
+#exportCsv{
+  display:block;
+  width:100%;
+  padding:12px 0;
+  border:none;
+  border-radius:8px;
+  background:#1a2744;
+  color:#fff;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  margin-bottom:24px;
+  transition:opacity .2s;
+}
+#exportCsv:disabled{
+  opacity:.4;
+  cursor:default;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  table-layout:fixed;
+}
+thead{
+  border-bottom:2px solid #e2e8f0;
+}
+th{
+  text-align:left;
+  padding:8px 4px;
+  color:#6b7d95;
+  font-weight:600;
+  font-size:12px;
+}
+td{
+  padding:10px 4px;
+  border-bottom:1px solid #f0f3f7;
+  color:#1a2744;
+  word-break:break-all;
+}
+.status-paid{color:#1a7a68;font-weight:600}
+.status-pending{color:#b8860b;font-weight:600}
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:20px;
+  font-size:13px;
+  color:#6b7d95;
+}
+.pagination button{
+  background:#f4f6f9;
+  border:1px solid #dce3ed;
+  border-radius:6px;
+  padding:6px 16px;
+  font-size:13px;
+  color:#1a2744;
+  cursor:pointer;
+}
+.pagination button:disabled{
+  opacity:.35;
+  cursor:default;
+}
+.page-info{
+  font-weight:600;
+  color:#1a2744;
+}
+.total-count{
+  font-size:12px;
+  color:#8a9bb5;
+  margin-top:12px;
+  text-align:right;
+}
+@media(min-width:600px){.card{position:relative;padding:44px}#exportCsv{position:absolute;right:44px;top:54px;width:140px}td{padding:18px 4px}h1{font-size:30px}}@media(max-width:500px){.card{padding:25px 14px}td,th{padding:12px 2px}}.wordmark,.total-count{color:#51657b}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}#exportCsv{background:#076758}#exportCsv:hover{background:#054b40}</style>
+</head>
+<body>
+<div class="card">
+  <div class="wordmark">LEDGER</div>
+  <h1>订单明细</h1>
+  <div class="date">2026.12</div>
+  <span class="pill">已支付</span>
+  <button id="exportCsv" disabled>导出 CSV</button>
+  <table>
+    <thead>
+      <tr><th>订单号</th><th>客户</th><th>状态</th><th>金额</th></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="pagination">
+    <button id="prevBtn" disabled>上一页</button>
+    <span class="page-info" id="pageInfo">页数 1/2</span>
+    <button id="nextBtn">下一页</button>
+  </div>
+  <div class="total-count" id="totalCount"></div>
+</div>
+<script src="export.js"></script>
+<script>
+(function(){
+  var PER_PAGE=2;
+  var filtered=[];
+  var page=1;
+  var totalPages=1;
+
+  var tbody=document.getElementById('tbody');
+  var prevBtn=document.getElementById('prevBtn');
+  var nextBtn=document.getElementById('nextBtn');
+  var pageInfo=document.getElementById('pageInfo');
+  var totalCount=document.getElementById('totalCount');
+  var exportBtn=document.getElementById('exportCsv');
+
+  function render(){
+    while(tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    var start=(page-1)*PER_PAGE;
+    var end=Math.min(start+PER_PAGE,filtered.length);
+    for(var i=start;i<end;i++){
+      var row=filtered[i];
+      var tr=document.createElement('tr');
+      var keys=['订单号','客户','状态','金额'];
+      for(var j=0;j<keys.length;j++){
+        var td=document.createElement('td');
+        td.textContent=row[keys[j]];
+        if(keys[j]==='状态'){
+          td.className=row[keys[j]]==='已支付'?'status-paid':'status-pending';
+        }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    pageInfo.textContent='页数 '+page+'/'+totalPages;
+    prevBtn.disabled=page<=1;
+    nextBtn.disabled=page>=totalPages;
+    totalCount.textContent='共 '+filtered.length+' 条记录';
+  }
+
+  prevBtn.addEventListener('click',function(){
+    if(page>1){page--;render();}
+  });
+  nextBtn.addEventListener('click',function(){
+    if(page<totalPages){page++;render();}
+  });
+
+  exportBtn.addEventListener('click',function(){
+    if(typeof downloadRows==='function') downloadRows(filtered);
+  });
+
+  fetch('./orders.json').then(function(r){return r.json();}).then(function(data){
+    filtered=data.filter(function(o){return o['状态']==='已支付';});
+    totalPages=Math.max(1,Math.ceil(filtered.length/PER_PAGE));
+    page=1;
+    exportBtn.disabled=false;
+    render();
+  }).catch(function(){
+    totalCount.textContent='加载失败';
+  });
+})();
+</script>
+</body>
+</html>

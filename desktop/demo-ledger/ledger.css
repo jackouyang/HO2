@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#142f29;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header,.bar,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:#133c33;color:#fff;padding:18px max(5%,(100vw - 1040px)/2)}
+.brand{font-weight:700;font-size:18px}.brand span{color:#acf0cf;letter-spacing:2px;font-size:11px}
+main{margin:auto;width:90%;max-width:1040px}.title{margin:46px 0 28px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:1px}h2{font-size:18px}
+p,label,small{color:#536c64;font-size:13px}header small{color:#cdf1e2}label{display:block;margin:22px 0 10px}
+section{display:grid;grid-template-columns:1fr 1.13fr;gap:22px}article{min-width:0;padding:26px;background:white;border-radius:17px;border:1px solid #d9e4df;box-shadow:0 6px 16px #122b2005}
+textarea{resize:vertical;display:block;width:100%;margin:0 0 18px;padding:16px;min-height:196px;background:#f7faf8;color:#1b4136;border:1px solid #cdded6;border-radius:9px;font:15px/1.8 Consolas,"Microsoft YaHei",monospace}
+button{line-height:1.6;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:white;background:#08654e;border:0;border-radius:9px;padding:13px 18px}button:hover{filter:brightness(.91)}button.link{background:white;color:#08654e;padding:6px 0}button.link:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #39ae87;outline-offset:2px}#status{margin-top:18px;color:#05634a}
+.money{background:#e3f5e9;color:#124d39;border-radius:12px;margin-top:22px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:3px}.money small{grid-column:1/-1}.money strong{font-size:32px;line-height:1.2;letter-spacing:-.8px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:15px 0;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 3px;overflow-wrap:anywhere;border-bottom:1px solid #e2e8e4}th{font-size:13px;color:#577068;font-weight:500}td:last-child,th:last-child{text-align:right}#empty{text-align:center;padding:22px 0}
+@media(max-width:740px){header{padding:13px 5%}header small{font-size:11px}.title{margin:20px 0 14px}h1{font-size:25px}section{grid-template-columns:100%;gap:14px}article{padding:17px}textarea{min-height:110px;height:115px;margin-bottom:10px}label,#status,.money{margin-top:10px}.money{padding:12px 15px}.money strong{font-size:25px}main{padding-bottom:20px}table{margin:8px 0}th,td{padding:7px 2px}}

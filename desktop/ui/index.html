@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'"><title>HO2 Agent</title><link rel="stylesheet" href="app.css?v=140"><link rel="stylesheet" href="conversation.css?v=140"><script defer src="attachment.js"></script><link rel="stylesheet" href="computer.css?v=140"><script defer src="app.js?v=140"></script><script defer src="conversation.js?v=140"></script><script defer src="review.js?v=140"></script><script defer src="desktop-intent.js?v=140"></script><script defer src="computer.js?v=140"></script><script defer src="workbench.js?v=140"></script><script defer src="engineering.js?v=140"></script><script defer src="render.js"></script><link rel="stylesheet" href="resources.css?v=140"><script defer src="resources.js?v=140"></script><link rel="stylesheet" href="workbench.css?v=140"><link rel="stylesheet" href="research.css?v=140"><script defer src="research.js?v=140"></script></head>
+<body><nav>
+<div class="brand"><svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 2C16 9 6 17 6 25a14 14 0 0028 0C34 17 24 9 20 2Z" fill="#78e5c5"/><path d="M7 23Q13 18 20 23T33 23" fill="none" stroke="#123844" stroke-width="3.5"/><path d="M11 27q3 8 11 7" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5"/></svg>HO2 Agent <sub>1.4</sub></div>
+<button id="new" class="mint"><i data-i="plus"></i>新建对话 <kbd>Ctrl N</kbd></button>
+<button id="researchDesk"><i data-i="search"></i>自主研究</button><button id="scholar"><i data-i="file"></i>学术研究</button><button id="toolbox"><i data-i="grid"></i>工作台 <kbd>Ctrl K</kbd></button><button id="computer" title="自动选择应用，也可指定窗口"><i data-i="monitor"></i>操作电脑</button><button id="resources"><i data-i="box"></i>共享资源</button><div class="engineBar"><button id="engine" title="查看当前项目与工程授权"><i data-i="code"></i><span id="engineText">工程信息</span></button><button id="stopEngine" hidden>结束</button></div>
+<div class="label">项目 <button id="open" title="打开其他项目"><i data-i="folder"></i></button></div>
+<button id="project"><i data-i="box"></i><span id="projectname">本地工作区</span><i data-i="down"></i></button>
+<button id="teamDemo" hidden></button>
+<div class="label">对话记录 <button id="trash">回收站</button></div><input id="findChat" placeholder="搜索对话" aria-label="搜索对话" type="search"><div id="recent"></div>
+<div class="foot"><button id="advisors"><i data-i="people"></i>外部顾问</button><button id="settings"><i data-i="settings"></i>连接与设置</button></div>
+</nav>
+<main>
+<header><i data-i="grid"></i><button id="where" aria-haspopup="menu" disabled>开发工作台</button><div class="spacer"></div><button id="connection"><span class="dot"></span><span id="status">检查本地服务</span></button><button id="side" title="显示或收起项目面板"><i data-i="panel"></i></button></header>
+<section id="feed"><div id="welcome">
+<svg id="art" viewBox="0 0 520 96" aria-hidden="true"><g id="waves"></g><rect x="226" y="12" width="68" height="68" fill="#123844" rx="20"/><g transform="translate(238 24) scale(1.1)"><path d="M20 2C16 9 6 17 6 25a14 14 0 0028 0C34 17 24 9 20 2Z" fill="#78e5c5"/><path d="M7 23Q13 18 20 23T33 23" fill="none" stroke="#123844" stroke-width="3.5"/><path d="M11 27q3 8 11 7" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5"/></g></svg>
+<h1>今天想做什么？</h1><p id="intro">打开本地项目，描述你想完成的工作。</p>
+<div id="ideas"></div>
+</div><div id="detail" hidden></div></section>
+<div class="bottom">
+<div id="banner" hidden></div>
+<div id="compose"><section id="computerStep" hidden aria-live="polite"></section><section id="interaction" hidden aria-live="polite"></section><div id="attachment" hidden></div><div id="context" hidden></div><textarea rows="3" id="question" maxlength="5000" placeholder="直接提问、拖入日志，或告诉我想改什么…" autofocus></textarea>
+<div class="tools"><input hidden id="chooseFile" type="file" accept=".txt,.text,.md,.csv,.tsv,.log,.json,.jsonl,.xml,.yaml,.yml"><button id="workspaceMode" aria-haspopup="dialog">自动</button><button id="attach" title="添加文本或日志">＋ 附件</button><button id="model" title="选择本地模型">本地模型</button><div class="spacer"></div><button id="usage" hidden title="查看上下文用量"></button><button id="run" class="primary"><i data-i="up"></i>发送</button></div></div>
+<div class="helper"><i data-i="shield"></i><span id="privacy" aria-live="polite">可拖入日志或用 @ 引用文件</span><span class="spacer"></span>Enter 发送 · Shift + Enter 换行</div></div>
+</main>
+<aside><div class="tabs"><button id="files" class="chosen">文件</button><button id="changes">变更</button><button id="memory">记忆</button></div><div id="panel"></div><div class="local"><i data-i="lock"></i>数据保存在 F 盘</div></aside>
+<dialog><div class="modalTop"><strong id="dialogtitle"></strong><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="dialogbody"></div><div class="actions" id="dialogactions"></div></dialog><div id="toast" hidden role="status"></div>
+</body></html>

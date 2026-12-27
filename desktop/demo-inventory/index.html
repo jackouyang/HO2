@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库存快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#faf8f5;color:#1a1a2e;padding:16px;max-width:600px;margin:0 auto}
+h1{font-size:1.4rem;font-weight:700;color:#3d3d6b;margin-bottom:12px;border-bottom:2px solid #4b4b8d;padding-bottom:8px}
+#status{font-size:.85rem;color:#666;margin-bottom:10px}
+#list{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;background:#ededf5;color:#3d3d6b;padding:8px 6px;font-weight:600}
+td{padding:7px 6px;border-bottom:1px solid #e8e5e0}
+tr:last-child td{border-bottom:none}
+#saveReport{display:block;margin-top:16px;padding:10px 20px;background:#4b4b8d;color:#fff;border:none;border-radius:6px;font-size:.9rem;cursor:pointer}
+#saveReport:disabled{opacity:.4;cursor:not-allowed}
+#saveReport:not(:disabled):hover{background:#3a3a7a}
+@media(max-width:390px){body{padding:10px}th,td{padding:6px 4px;font-size:.82rem}}
+body{max-width:800px;padding:clamp(18px,5vw,64px) 20px;font-family:'Segoe UI','Microsoft YaHei',sans-serif;color:#25243b}
+h1{border:0;margin:8px 0;font-size:26px;letter-spacing:.03em;color:#292947}
+#status{color:#605f78;margin-bottom:25px}
+#list{background:white;border:1px solid #e2dfdb;border-radius:12px;box-shadow:0 7px 28px #30245508}
+th,td{padding:16px clamp(8px,3vw,22px);font-size:14px}
+th{background:#efedf5;font-size:13px}td:first-child{font-weight:600;color:#5c548d}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#saveReport{margin:22px 0 0 auto;background:#484082;padding:12px 24px;border-radius:9px;font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.15em;color:#554e86;font-weight:700;margin-top:15px}
+@media(max-width:460px){#saveReport{width:100%}body{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="eyebrow">STOCKROOM　 /　 01</div>
+<h1>库存快照</h1>
+<p id="status">加载中…</p>
+<div id="list"></div>
+<button id="saveReport" disabled>下载报表</button>
+<script src="export.js"></script>
+<script>
+(function(){
+var allRows=[];
+var btn=document.getElementById('saveReport');
+var status=document.getElementById('status');
+var listEl=document.getElementById('list');
+fetch('./stock.json').then(function(r){return r.json()}).then(function(data){
+allRows=data;
+status.textContent='共 '+data.length+' 条记录';
+var table=document.createElement('table');
+var thead=document.createElement('thead');
+var hr=document.createElement('tr');
+['货号','品名','库存'].forEach(function(k){
+var th=document.createElement('th');
+th.textContent=k;
+hr.appendChild(th);
+});
+thead.appendChild(hr);
+table.appendChild(thead);
+var tbody=document.createElement('tbody');
+data.forEach(function(row){
+var tr=document.createElement('tr');
+['货号','品名','库存'].forEach(function(k){
+var td=document.createElement('td');
+td.textContent=row[k]||'';
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);
+listEl.appendChild(table);
+btn.disabled=false;
+}).catch(function(){
+status.textContent='加载失败，请检查 stock.json';
+});
+btn.addEventListener('click',function(){
+if(typeof downloadRows==='function') downloadRows(allRows);
+});
+})();
+</script>
+</body>
+</html>
