@@ -7,6 +7,7 @@ import {findPapers,collection,providers} from './scholar.mjs'
 import {checkSources,grounded} from './workbench.mjs'
 import {hybrid} from './hybrid-rag.mjs'
 import {limitPolicy} from './consumer.mjs'
+import {fullText} from './fulltext.mjs'
 export const builtins=[
  {id:'review',name:'综述与证据缺口',format:'比较目标、方法、主要发现、相互矛盾的证据、局限与下一步。',expand:'systematic review'},
  {id:'methods',name:'方法与复现',format:'比较数据来源、实验设计、基线、结果指标与复现缺口。未报告的值写未知。',expand:'benchmark evaluation'},
@@ -103,6 +104,7 @@ export function markdown(report){
   ...report.log.map(l=>'- '+l)].join('\n')
 }
 export async function conduct(job,{folder,data,policy,signal,connection,progress=()=>{},generate=localAnswer,search=findPapers,review,encoder,semantic=true}){
+ if(job.kind==='fulltext')return fullText(job,{folder,data,policy,signal,connection,progress,generate,encoder})
  const {topic,skill,kind,project}=job
  const profile=limitPolicy(policy,connection.capacity)
  ensure(profile.context>=2048,'模型上下文需要至少 2K')

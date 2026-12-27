@@ -163,7 +163,7 @@ export function retrieve(library,{question,paperIds=[],digestAll=false,keywords=
   const n=fit(b.text,Math.floor(budget/remaining)-estimate(header)-8)
   if(n<Math.min(b.text.length,36))continue
   const text=clip(b.text,n)
-  items.push({id,header,name:p.title,location,kind:'paper',paperId:p.id,url:p.url,authors:p.authors,year:p.year,doi:p.doi,venue:p.venue,text,rank})
+  items.push({id,header,name:p.title,location,page:b.page,kind:'paper',paperId:p.id,url:p.url,authors:p.authors,year:p.year,doi:p.doi,venue:p.venue,text,rank})
   budget-=estimate(header+text)+8;counts.set(p.id,round+1);seen.add(p.id+':'+b.part)
  }
  return {items,scanned:selected.length,skipped:selected.length-papers.length,matched:counts.size,blocks:chunks.length}

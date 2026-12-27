@@ -75,6 +75,6 @@ export async function portable({port=1234,model='',data=resolve(import.meta.dirn
 }
 if(pathToFileURL(process.argv[1]||'').href===import.meta.url){
  const server=await portable({port:Number(process.argv[2]||1234),model:process.argv[3]||''})
- console.log('HO2 1.4 · Open this private link on this device\n'+server.link)
+ console.log('HO2 1.5 · Open this private link on this device\n'+server.link)
  for(const sig of ['SIGINT','SIGTERM'])process.once(sig,()=>void server.stop())
 }

@@ -1,4 +1,4 @@
-# HO2 Agent 1.4
+# HO2 Agent 1.5
 
 HO2 is a local-first desktop agent for working on code, files and research. The Windows application has a Chinese interface. A separate browser interface runs the research workspace on the same computer as your model server.
 
@@ -20,7 +20,13 @@ On Windows use `python` in place of `python3`. Replace 1234 with your model serv
 * In **资源与额度**, choose the hardware profile. Presets include 8–12 GB graphics cards and 16 GB Apple silicon machines. Actual model memory use depends on your inference server.
 * Install declarative JSON templates in **技能与插件**. An [example](desktop/example-research-plugin.json) ships with the source.
 
-Public searches generally return abstracts. For full-text analysis, import the papers you have permission to use. A valid source identifier does not establish that the source supports a claim. Check important statements against the original publication. Reports are drafts.
+For a longer review choose **全文研究 · 开放 PDF**. HO2 searches OpenAlex, falls back to Crossref if the service is unavailable, downloads accessible papers, checks metadata and links claims to PDF pages. See the [1.5 full-text research guide](V1.5-Full-Text.md). Reports are drafts. Check important statements against the original publication.
+
+### MacBook Air M1 with 16 GB
+
+Use the portable browser app and the two commands above. Start with native ARM64 Node.js 24, Python 3.12 with pip and a local server running one quantized 4B–8B model at a 4,096-token context. The server must keep the model loaded. Check that `node -p process.arch` prints `arm64`. Under **资源与额度**, check for **Apple 16 GB**. This profile runs one job at a time with two CPU threads for embedding and up to six papers in full-text mode. It cannot limit an external server’s memory allocation. Reduce the model size if memory pressure rises.
+
+The research preset was tested with simulated hardware and the Python dependencies were checked for macOS 14 ARM64. Physical M1 performance is unverified. The Windows desktop host and Windows automation features require Windows.
 
 ## Build the Windows desktop
 

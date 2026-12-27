@@ -54,7 +54,7 @@ export async function converse({question,port,model,workspaceMode,options={}},hi
  const messages=[{role:'system',content:instructions(workspaceMode)||'你是 HO2 Agent。自然、简短地回答当前消息，使用用户的语言。普通聊天、知识、编程概念和对粘贴内容的提问直接回答。只有用户明确指向本地当前工程、必须查阅其文件才能回答时才仅输出 [[READ_PROJECT]]。你尚未查看项目，不能运行测试或修改文件。需求不清时简短追问。不要编造操作结果。'},...history,{role:'user',content:question}]
  const r=await fetch('http://127.0.0.1:'+port+'/v1/chat/completions',{method:'POST',redirect:'error',
   headers:{'Content-Type':'application/json',Authorization:'Bearer local-only'},
-  body:JSON.stringify({model,messages,stream:true,stream_options:{include_usage:true},max_tokens:options.maxTokens||2048,...(['verify','contrast'].includes(workspaceMode)?{temperature:0}:{}),...(options.thinking?thinkingOptions(options.thinking):{})}),
+  body:JSON.stringify({model,messages,stream:true,stream_options:{include_usage:true},max_tokens:options.maxTokens||2048,...(['verify','contrast','paper'].includes(workspaceMode)?{temperature:0}:{}),...(options.thinking?thinkingOptions(options.thinking):{})}),
   signal:AbortSignal.any([signal,AbortSignal.timeout(90000)])})
  if(!r.ok)throw Error('本地对话请求失败 · HTTP '+r.status)
  let answer='',tps,usage,first,last,previous=0

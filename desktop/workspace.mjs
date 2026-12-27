@@ -9,7 +9,16 @@ export function save(p,obj){
  mkdirSync(dirname(p),{recursive:true})
  const tmp=p+'.'+randomUUID()+'.tmp'
  writeFileSync(tmp,JSON.stringify(obj,null,2),{flag:'wx',flush:true})
- renameSync(tmp,p)
+ // Windows readers may briefly hold a share lock. Never unlink the last good checkpoint.
+ try{
+  for(let n=0;;n++){
+   try{renameSync(tmp,p);break}
+   catch(e){
+    if(n>=5||!['EPERM','EBUSY','EACCES'].includes(e.code))throw e
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,10*2**n)
+   }
+  }
+ }catch(e){try{unlinkSync(tmp)}catch{};throw e}
 }
 export const within=(parent,p)=>{const x=relative(parent,p);return !isAbsolute(x)&&x!=='..'&&!x.startsWith('..\\')}
 export const directory=p=>{

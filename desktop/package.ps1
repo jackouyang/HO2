@@ -7,8 +7,8 @@ $stage=Join-Path $work ([Guid]::NewGuid().ToString('N'))
 foreach($name in @($stage,$release)){[void](New-Item -Path $name -ItemType Directory -Force)}
 $env:TMP=$work
 $env:TEMP=$work
-$zip=Join-Path $release 'HO2-Agent-1.4.0-win-x64.zip'
-$files=@('HO2 Agent.exe','Q-set Agent.exe','README.md','V1.4-Research.md')
+$zip=Join-Path $release 'HO2-Agent-1.5.0-win-x64.zip'
+$files=@('HO2 Agent.exe','Q-set Agent.exe','README.md','V1.4-Research.md','V1.5-Full-Text.md')
 foreach($f in $files){
  $dest=Join-Path $stage $f
  [void](New-Item -ItemType Directory -Path (Split-Path $dest) -Force)

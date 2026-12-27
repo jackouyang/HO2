@@ -16,10 +16,12 @@ export function nextDaily(after,time){
 }
 function conditions(a){
  const kind=a.kind||'research',topic=a.topic?.trim()
- ensure(['research','library','chat','index'].includes(kind),'无效的任务类型')
- ensure(typeof topic==='string'&&topic.length&&topic.length<=(kind==='research'?220:900),'请输入任务，公开检索最多 220 字，本地任务最多 900 字')
+ const online=['research','fulltext'].includes(kind)
+ ensure(online||['library','chat','index'].includes(kind),'无效的任务类型')
+ ensure(typeof topic==='string'&&topic.length&&topic.length<=(online?220:900),'请输入任务，公开检索最多 220 字，本地任务最多 900 字')
  ensure(!a.from||Number.isInteger(a.from)&&a.from>=1000&&a.from<=new Date().getFullYear()+1,'年份无效')
- if(kind==='research')ensure(a.online===true,'联网研究需要明确允许公开检索词')
+ if(online)ensure(a.online===true,'联网研究需要明确允许公开检索词')
+ if(kind==='fulltext')ensure(a.download===true,'需要允许获取开放 PDF')
  if(a.advisor)ensure(kind==='research'&&['codex','claude'].includes(a.advisor)&&a.authorize===true,'未授权自动顾问')
  return {kind,topic,from:a.from||null,advisor:a.advisor||null}
 }
@@ -75,6 +77,7 @@ export class ResearchDesk{
    const args=conditions(a)
    const skill=a.skill==='plain'&&args.kind==='chat'?{id:'plain',name:'本地文字任务',format:''}:this.list(project).skills.find(s=>s.id===(a.skill||'review')&&!s.disabled)
    ensure(skill&&(!skill.kind||skill.kind==='chat'&&args.kind==='chat'||skill.kind==='research'&&args.kind!=='chat'),'技能与任务不匹配')
+   if(args.kind==='fulltext')ensure(!skill.provider||skill.provider==='OpenAlex','全文研究需要 OpenAlex')
    ensure(db.jobs.length<500,'任务过多，请先移除已结束的任务')
    const due=a.daily?nextDaily(now,a.daily):a.due??now
    ensure(Number.isSafeInteger(due)&&due>now-60000&&due-now<366*86400000,'请核对执行时间')

@@ -21,6 +21,8 @@
 .rdPanel pre,.rdAnswer:not(:has(p)){white-space:pre-wrap;overflow-wrap:anywhere}
 .rdMessage{color:#ad4c31;font-size:14px}
 .rdAnswer{font-size:15px;line-height:1.8}
+.rdPanel .rdCite{display:inline-block;color:#075f54;background:#e3f3ee;padding:0 5px;margin:0 2px;border:0;border-radius:4px;font-size:13px;line-height:1.6}
+.rdPanel .rdCite:hover,.rdPanel .rdCite:focus{background:#09685b;color:white}
 @media(max-height:760px){nav>button{height:32px;font-size:13px}nav>.label{margin-top:7px}}
 body.portable{display:block;height:auto;overflow:auto;background:#f1f6f7}
 .portable .shell{width:min(90%,900px);background:white;margin:4vh auto;border-radius:18px;padding:clamp(14px,3vw,34px);border:1px solid #dce6e9}
