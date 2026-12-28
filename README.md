@@ -1,4 +1,6 @@
-# HO2 Agent 1.5
+# HO2 Agent 1.6
+
+The [1.6 publishing guide](V1.6-Publishing.md) covers automatic section planning, disciplinary search through the ACL Anthology, evidence checks and local HTML, PDF and BibTeX export.
 
 HO2 is a local-first desktop agent for working on code, files and research. The Windows application has a Chinese interface. A separate browser interface runs the research workspace on the same computer as your model server.
 

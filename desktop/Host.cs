@@ -14,7 +14,7 @@ using System.Web.Script.Serialization;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
 [assembly: AssemblyTitle("HO2 Agent")]
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
 class Boot {
  public static string Root=AppDomain.CurrentDomain.BaseDirectory, Bin=Path.Combine(Root,"desktop","bin"),Data;
  public static bool Verify;

@@ -18,7 +18,7 @@ if(process.argv[2]==='--live'){
  let last=''
  const desk=new ResearchDesk({data,hw,connection:()=>({port,selection,capacity:8192}),emit:()=>{}})
  const job=desk.act(project,{action:'add',topic,kind:'fulltext',skill:'review',online:true,download:true}).jobs[0]
- const hashes=Object.fromEntries(['research-desk','fulltext','paper-access','hybrid-rag','scholar','workbench','intent','research','consumer'].map(f=>[f,hash(readFileSync(resolve(import.meta.dirname,'../'+f+'.mjs')))]))
+ const hashes=Object.fromEntries(['research-desk','fulltext','paper-access','discipline','review-writing','publication','hybrid-rag','scholar','workbench','intent','research','consumer'].map(f=>[f,hash(readFileSync(resolve(import.meta.dirname,'../'+f+'.mjs')))]))
  writeFileSync(join(data,'protocol.json'),JSON.stringify({topic,selection,project,job:job.id,at:new Date(),policy:desk.policy,hashes},null,2))
  desk.emit=()=>{if(job.step!==last)console.log(new Date().toISOString(),last=job.step)}
  await desk.tick()

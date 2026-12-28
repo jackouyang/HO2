@@ -57,7 +57,7 @@
     run.textContent=pub?'允许检索并加入队列':'加入本地队列'
     run.disabled=full&&!state.encoder
     if(full){
-     hint.textContent=state.encoder?'向 OpenAlex 或 Crossref 发送检索词，从公开站点下载 PDF，并向 Crossref 或 DataCite 查询 DOI。仅在本机生成、逐页引用与复核。定时重复任务每次都会联网。请勿输入私密内容。':'请先按“资源与额度”说明安装本地向量和 PDF 组件。'
+     hint.textContent=state.encoder?'向 OpenAlex 或 Crossref 发送检索词，语言研究另查 ACL Anthology。下载开放 PDF，向 Crossref 或 DataCite 核对 DOI。本地生成 HTML、BibTeX 和 PDF（需 Chrome 或 Edge）。定时任务每次联网，请勿输入私密内容。':'请先按“资源与额度”说明安装本地向量和 PDF 组件。'
      run.textContent='允许检索并下载开放全文'
     }
     if(kind.value==='index')hint.textContent='分批编码全部文献，跳过未修改的片段。只使用 CPU，无需加载对话模型。'
@@ -89,7 +89,7 @@
     line.append(make('b',names[j.status]),make('strong',j.topic))
     row.append(line,make('p',j.step),make('small',[new Date(j.due).toLocaleString(),j.daily?'每日 '+j.daily:'',j.skill.name,j.model,j.advisor,j.meter?j.meter.tokens+' tokens':''].filter(Boolean).join(' · ')))
     const ops=make('div','','rdLine')
-    if(j.status==='done')ops.append(button('查看报告',async()=>report(await call('report',{id:j.id})),'primary'))
+    if(j.status==='done')ops.append(button('查看报告',async()=>report(await call('report',{id:j.id}),j.id),'primary'))
     const op=(label,action)=>button(label,async()=>{state=await call(action,{id:j.id});go('jobs')})
     if(['waiting','running'].includes(j.status))ops.append(op('暂停','pause'))
     if(['paused','failed'].includes(j.status))ops.append(op('继续','resume'))
@@ -98,9 +98,23 @@
     row.append(ops);panel.append(row)
    }
   }
-  function report(r){
+  function report(r,id){
    section='report';serial++
    panel.replaceChildren(button('返回队列',()=>go('jobs')),make('h2',r.topic))
+   if(r.files?.length){
+    const actions=make('div','','rdLine')
+    for(const file of r.files){
+     const name=file.split('.').pop().toUpperCase()
+     actions.append(button((standalone?'下载 ':'复制路径 · ')+(name==='BIB'?'BibTeX':name),async()=>{
+      if(!standalone){await copy(r.path.replace(/report\.md$/,file));tell('已复制 '+name+' 路径');return}
+      const raw=atob(await call('publication',{id,file}))
+      const url=URL.createObjectURL(new Blob([Uint8Array.from(raw,x=>x.charCodeAt(0))],{type:'application/octet-stream'}))
+      const a=make('a');a.href=url;a.download=file;a.click()
+      setTimeout(()=>URL.revokeObjectURL(url),30000)
+     }))
+    }
+    panel.append(actions)
+   }
    panel.append(make('small',[r.profile.label,r.model,r.meter.tokens+' tokens',r.sources?.retrieval.method].filter(Boolean).join(' · ')))
    if(r.audit.notes.length)panel.append(make('p',r.audit.notes.join(' · '),'rdMessage'))
    const render=text=>{const n=make('div',text,'rdAnswer');if(!standalone&&window.StudioRichText)window.StudioRichText.renderInto(n,text);return n}
@@ -108,12 +122,16 @@
     const s=r.screening
     panel.append(make('p','获取全文 '+s.papers+' 篇 · 复核通过 '+s.verified+' 篇 · 正文引用 '+r.audit.cited+' 篇','rdHint'))
     const body=make('div','','rdAnswer')
-    for(const token of r.answer.split(/(\[\d+\])/g)){
+    const blocks=r.sections?.length?[...(r.lead?[{name:r.zh?'摘要':'Abstract',text:r.lead}]:[]),...r.sections]:[{text:r.answer}]
+    for(const block of blocks){
+    if(block.name)body.append(make('h3',block.name))
+    for(const token of block.text.split(/(\[\d+\])/g)){
      if(!/^\[\d+\]$/.test(token)){body.append(document.createTextNode(token));continue}
      body.append(button(token,()=>{
       const row=panel.querySelector('[data-evidence="'+token.slice(1,-1)+'"]')
       if(row){row.open=true;row.querySelector('summary').focus();row.scrollIntoView({block:'center'})}
      },'rdCite'))
+    }
     }
     panel.append(body)
    }else panel.append(render(r.answer))

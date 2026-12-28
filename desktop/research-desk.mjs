@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto'
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {ensure,json,save} from './workspace.mjs'
 import {builtins,plugin,conduct} from './research.mjs'
@@ -84,6 +84,11 @@ export class ResearchDesk{
    db.jobs.push({...args,project,skill:structuredClone(skill),id:randomUUID(),due,daily:a.daily||null,status:'waiting',step:'等待本机模型空闲',created:now,scheduled:due>now+1000})
   }else{
    ensure(j,'任务已不存在')
+   if(a.action==='publication'){
+    ensure(j.status==='done'&&j.kind==='fulltext'&&['report.html','report.md','report.bib','report.pdf'].includes(a.file),'未找到出版文件')
+    ensure(json(join(this.dir(j),'report.json')).files?.includes(a.file),'未生成该格式')
+    return readFileSync(join(this.dir(j),a.file)).toString('base64')
+   }
    if(a.action==='report'){
     ensure(j.status==='done','尚无报告')
     return {...json(join(this.dir(j),'report.json')),path:join(this.dir(j),'report.md')}

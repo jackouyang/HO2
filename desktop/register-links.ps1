@@ -2,7 +2,7 @@
 $ErrorActionPreference='Stop'
 $exe=(Resolve-Path -LiteralPath (Join-Path (Split-Path $PSScriptRoot) 'Q-set Agent.exe')).Path
 if($exe -notlike 'F:\*'){throw 'Q-set Agent must be on F:'}
-if((Get-Item -LiteralPath $exe).VersionInfo.FileVersion -ne '1.5.0.0'){throw 'Install the matching desktop host first'}
+if((Get-Item -LiteralPath $exe).VersionInfo.FileVersion -ne '1.6.0.0'){throw 'Install the matching desktop host first'}
 $key='Software\Classes\qset-agent'
 $cmd='"'+$exe+'" --open-thread "%1"'
 $current=[Microsoft.Win32.Registry]::ClassesRoot.OpenSubKey('qset-agent')

@@ -74,6 +74,7 @@ export async function registry(p,signal,get=request){
  try{
   const d=(await get('https://api.crossref.org/works/'+key,signal)).message
   result={doi:d.DOI,title:d.title?.[0],authors:(d.author||[]).map(a=>a.name||(/^\p{Script=Han}+$/u.test(a.family)&&/^\p{Script=Han}+$/u.test(a.given)?a.family+a.given:[a.given,a.family].filter(Boolean).join(' '))),registry:'Crossref',venue:d['container-title']?.[0],year:d.published?.['date-parts']?.[0]?.[0]}
+  result.citation={type:d.type,pages:strip(d.page),volume:strip(d.volume),number:strip(d.issue),publisher:strip(d.publisher)}
  }catch(e){
   signal.throwIfAborted()
   const d=(await get('https://api.datacite.org/dois/'+key,signal)).data.attributes
@@ -94,7 +95,10 @@ export function identify(p,pages,reg){
  const byline=normalize(pages.slice(0,2).join(' ').split(/committee|supervis(?:ed|or)|advisor|abstract|摘要/i)[0])
  const authors=reg.authors.filter(name=>{
   const parts=name.replace(/,/g,' ').trim().split(/\s+/).map(normalize).filter(t=>t.length>1)
-  return parts.length&&parts.every(t=>byline.includes(t))
+  // Some publishers expand a middle name that is absent from the PDF.
+  // In that case require adjacent given and family names in the actual byline.
+  return parts.length>0&&(parts.every(t=>byline.includes(t))||
+   parts.length===3&&parts[0].length>1&&parts[2].length>1&&byline.includes(parts[0]+parts[2]))
  })
  return {authors:authors.join('; '),omitted:reg.authors.length-authors.length,doiOnCover:doi,titleOverlap:overlap}
 }
@@ -128,7 +132,7 @@ export async function obtain(p,folder,signal){
   const file=p.id+'.pdf'
   writeFileSync(join(folder,file),bytes)
  return {id:p.id,doi:p.doi,provider:p.provider||'OpenAlex',registry:reg.registry,title:reg.title,year:reg.year||p.year,venue:reg.venue,
-   ...identity,kind:'pdf',pages:pdf.pages,url:'https://doi.org/'+p.doi,record:p.record,query:p.query,file,sha256:hash(bytes)}
+   ...identity,citation:reg.citation,kind:'pdf',pages:pdf.pages,url:'https://doi.org/'+p.doi,record:p.record,query:p.query,file,sha256:hash(bytes)}
  }
  throw last||Error('no open link')
 }
